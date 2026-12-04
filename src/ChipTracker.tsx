@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { RotateCcw, Send, X, Settings } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { trackTransfer } from "./analytics";
+import SeoContent from "./SeoContent";
 
 const LOCAL_STORAGE_KEY = "chip-tracker-players";
 
@@ -98,22 +99,36 @@ const ChipTracker = () => {
   };
 
   return (
-    <div className="w-full px-4 sm:px-6 md:px-8 mx-auto max-w-xl sm:max-w-2xl md:max-w-3xl lg:max-w-4xl">
+    <main className="w-full px-4 sm:px-6 md:px-8 mx-auto max-w-xl sm:max-w-2xl md:max-w-3xl lg:max-w-4xl">
       {/* Header */}
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">籌碼記錄器</h1>
+      <header className="flex justify-between items-start gap-4 mb-6">
+        <div>
+          <h1 className="text-2xl font-bold">線上籌碼</h1>
+          <p className="mt-1 text-sm sm:text-base text-gray-600">免費麻將記帳與籌碼管理工具</p>
+        </div>
         <div className="flex gap-3">
-          <button onClick={resetGame} className="p-3 bg-gray-100 rounded-lg hover:bg-gray-200">
+          <button
+            onClick={resetGame}
+            className="p-3 bg-gray-100 rounded-lg hover:bg-gray-200"
+            aria-label="重設所有玩家的籌碼"
+            title="重設籌碼"
+          >
             <RotateCcw size={22} />
           </button>
-          <button onClick={() => navigate("/settings")} className="p-3 bg-gray-100 rounded-lg hover:bg-gray-200">
+          <button
+            onClick={() => navigate("/settings")}
+            className="p-3 bg-gray-100 rounded-lg hover:bg-gray-200"
+            aria-label="開啟遊戲設定"
+            title="遊戲設定"
+          >
             <Settings size={22} />
           </button>
         </div>
-      </div>
+      </header>
 
       {/* Player Selection */}
-      <div className="bg-gray-50 p-1 rounded-lg mb-6">
+      <section aria-labelledby="current-player-heading" className="bg-gray-50 p-1 rounded-lg mb-6">
+        <h2 id="current-player-heading" className="sr-only">選擇目前玩家</h2>
         <div className="flex flex-wrap gap-2">
           {players.map(player => (
             <button
@@ -127,10 +142,11 @@ const ChipTracker = () => {
             </button>
           ))}
         </div>
-      </div>
+      </section>
 
       {/* Chip Selection */}
-      <div className="bg-gray-50 p-4 rounded-lg mb-6">
+      <section aria-labelledby="chip-amount-heading" className="bg-gray-50 p-4 rounded-lg mb-6">
+        <h2 id="chip-amount-heading" className="sr-only">選擇轉移的籌碼面額</h2>
         <div className="grid grid-cols-3 sm:grid-cols-3 gap-3">
           {chipUnits.map(amount => (
             <button
@@ -142,15 +158,17 @@ const ChipTracker = () => {
             </button>
           ))}
         </div>
-      </div>
+      </section>
 
       {/* Accumulated Chips */}
       {accumulatedTransfer > 0 && (
         <div className="mt-4 flex justify-between items-center text-lg sm:text-xl font-bold">
           <span>累積轉移：{accumulatedTransfer} 籌碼</span>
-          <button 
+          <button
             onClick={() => setAccumulatedTransfer(0)}
             className="bg-red-100 text-red-600 p-3 rounded-lg"
+            aria-label="清除目前累積的轉移籌碼"
+            title="清除轉移籌碼"
           >
             <X size={36} />
           </button>
@@ -158,26 +176,33 @@ const ChipTracker = () => {
       )}
 
       {/* Player Info */}
-      {players.map(player => (
-        <div key={player.id} className="bg-white border rounded-lg p-4 mb-4 shadow-md flex items-center justify-between">
-          <div>
-            <h2 className={`text-lg sm:text-xl font-semibold ${player.isCurrentPlayer ? 'text-blue-600' : ''}`}>
-              {player.name} {player.isCurrentPlayer ? '(當前玩家)' : ''}
-            </h2>
-            <p className="text-xl sm:text-2xl font-bold text-green-600">{player.chips} 籌碼</p>
-          </div>
-          {!player.isCurrentPlayer && (
-            <button 
-              onClick={() => setSelectedReceiver(player.id)}
-              className={`p-3 sm:p-4 rounded-lg transition ${
-                selectedReceiver === player.id ? 'bg-green-500 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              }`}
-            >
-              <Send size={22} />
-            </button>
-          )}
-        </div>
-      ))}
+      <section aria-labelledby="player-balances-heading">
+        <h2 id="player-balances-heading" className="sr-only">玩家籌碼餘額</h2>
+        {players.map(player => (
+          <article key={player.id} className="bg-white border rounded-lg p-4 mb-4 shadow-md flex items-center justify-between">
+            <div>
+              <h3 className={`text-lg sm:text-xl font-semibold ${player.isCurrentPlayer ? 'text-blue-600' : ''}`}>
+                {player.name} {player.isCurrentPlayer ? '(當前玩家)' : ''}
+              </h3>
+              <p className="text-xl sm:text-2xl font-bold text-green-600">{player.chips} 籌碼</p>
+            </div>
+            {!player.isCurrentPlayer && (
+              <button
+                onClick={() => setSelectedReceiver(player.id)}
+                className={`p-3 sm:p-4 rounded-lg transition ${
+                  selectedReceiver === player.id ? 'bg-green-500 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                }`}
+                aria-label={`選擇 ${player.name} 接收籌碼`}
+                title={`轉移籌碼給 ${player.name}`}
+              >
+                <Send size={22} />
+              </button>
+            )}
+          </article>
+        ))}
+      </section>
+
+      <SeoContent />
 
       {/* Transfer Confirmation Button (Fixed) */}
       {selectedReceiver && accumulatedTransfer > 0 && (
@@ -195,7 +220,7 @@ const ChipTracker = () => {
           </button>
         </div>
       )}
-    </div>
+    </main>
   );
 };
 
