@@ -1,30 +1,62 @@
 <!doctype html>
-<html lang="zh-TW"> <!-- 設定語言為繁體中文 -->
+<html lang="zh-TW">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>籌碼記錄工具｜適用於麻將、德州撲克、21 點</title>
-    <meta name="description" content="免費的籌碼記錄工具，適用於麻將、德州撲克、21 點等遊戲，幫助玩家輕鬆管理籌碼，避免記錄錯誤。" />
-    <meta name="keywords" content="籌碼記錄, 麻將籌碼, 德州撲克籌碼, 21點籌碼, 籌碼計算, 籌碼管理, 撲克籌碼記錄" />
+    <title>線上籌碼｜免費麻將記帳與輸贏記錄工具 - Chip Tracker</title>
+    <meta
+      name="description"
+      content="免費線上籌碼與麻將記帳工具，免下載即可記錄每位玩家的虛擬籌碼餘額與轉移，也適用於德州撲克及其他需要籌碼記錄的桌遊。"
+    />
     <meta name="author" content="Peiwen Shen" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://peiwenshen.github.io/chip-tracker/" />
 
-    <!-- Open Graph for Social Media (Facebook, LINE, Twitter) -->
-    <meta property="og:title" content="籌碼記錄工具｜麻將、德州撲克、21點 適用" />
-    <meta property="og:description" content="快速管理籌碼，適用於麻將、德州撲克、21 點等遊戲。再也不用紙筆記錄！" />
-    <meta property="og:image" content="https://peiwenshen.github.io/chip-tracker/assets/preview-image.jpg" />
-    <meta property="og:url" content="https://peiwenshen.github.io/chip-tracker" />
+    <meta property="og:title" content="線上籌碼｜免費麻將記帳與輸贏記錄工具" />
+    <meta
+      property="og:description"
+      content="免下載即可管理麻將玩家的虛擬籌碼與餘額，也適用於德州撲克及其他桌遊。"
+    />
+    <meta property="og:url" content="https://peiwenshen.github.io/chip-tracker/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_TW" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:site_name" content="Chip Tracker" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="線上籌碼｜免費麻將記帳與輸贏記錄工具" />
+    <meta
+      name="twitter:description"
+      content="免下載即可管理麻將玩家的虛擬籌碼與餘額，也適用於德州撲克及其他桌遊。"
+    />
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/chip-tracker/vite.svg" />
+    <link rel="icon" type="image/svg+xml" href="/chip-tracker/favicon.svg" />
 
-    <!-- CSS File -->
-    <link rel="stylesheet" href="/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Chip Tracker 線上籌碼",
+        "url": "https://peiwenshen.github.io/chip-tracker/",
+        "description": "免費線上籌碼與麻將記帳工具，可記錄玩家的虛擬籌碼餘額與轉移。",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "zh-TW",
+        "browserRequirements": "Requires JavaScript and a modern web browser",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "TWD"
+        },
+        "featureList": [
+          "記錄麻將玩家的虛擬籌碼餘額",
+          "在玩家之間轉移籌碼",
+          "自訂玩家人數、起始籌碼與籌碼面額"
+        ]
+      }
+    </script>
 
-    <!-- Google Tag Manager (SEO 追蹤) -->
+    <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-60W70Y7FDF"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -32,8 +64,8 @@
       gtag('js', new Date());
       gtag('config', 'G-60W70Y7FDF');
     </script>
-    <script type="module" crossorigin src="/chip-tracker/assets/index-L4D6EyUs.js"></script>
-    <link rel="stylesheet" crossorigin href="/chip-tracker/assets/index-CIoDNasM.css">
+    <script type="module" crossorigin src="/chip-tracker/assets/index-CTq2BQK1.js"></script>
+    <link rel="stylesheet" crossorigin href="/chip-tracker/assets/index-Cdf11zXC.css">
   </head>
   <body>
     <div id="root"></div>
